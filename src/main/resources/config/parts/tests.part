@@ -14,6 +14,14 @@
 # .test.all.leafs.executions=1
 
 # ------------------------------------------------------------------------------
+# Wandering threshold factor for all-leafs mode. Default: 2
+# .tree.all.leafs.patience=2
+
+# ------------------------------------------------------------------------------
+# Controls the curvature of wandering patience approach (1 = linear, >1 = slow-to-quick, 0..1 = quick-to-slow). Default: 1
+# .tree.all.leafs.patience.steepness=1
+
+# ------------------------------------------------------------------------------
 # Controls whether a failed assertion produces an exception. Default: true
 # .test.assertions.produce.exception=true
 
@@ -38,12 +46,16 @@
 # .test.headless=false
 
 # ------------------------------------------------------------------------------
+# Automatically opens the HTML report in the default browser after the test run. Default: true
+# .test.report.open.html=true
+
+# ------------------------------------------------------------------------------
 # Limits known issue markers in reports to nodes that have actually executed and failed. Default: false
 # .test.known.issues.failed.only=false
 
 # ------------------------------------------------------------------------------
-# Severity assigned to an operation that exceeds the long-operation threshold. Default: s0
-# .test.long.operation.severity=s0
+# Severity assigned to an operation that exceeds the long-operation threshold. Default: s2
+# .test.long.operation.severity=s2
 
 # ------------------------------------------------------------------------------
 # Duration in milliseconds above which an operation is reported as long. Default: 9999
@@ -85,8 +97,8 @@
 # .test.report.cpu.density=5000
 
 # ------------------------------------------------------------------------------
-# Downsamples CPU/RAM telemetry data points to match test count. Default: false
-# .test.report.cpu.density.per.test=false
+# Downsamples CPU/RAM telemetry data points to match test count. Default: true
+# .test.report.cpu.density.per.test=true
 
 # ------------------------------------------------------------------------------
 # Initializes the All-Leaf Completion chart scale mode to logarithmic by default. Default: false
@@ -109,16 +121,16 @@
 # .test.report.progression.ffmpeg=ffmpeg
 
 # ------------------------------------------------------------------------------
-# Maximum pixel count permitted for a single progression frame. Default: 167772160
-# .test.report.progression.max.frame.pixels=167772160
+# Maximum pixel count permitted for a single progression frame (e.g. 168M, 167772160). Default: 168M
+# .test.report.progression.max.frame.pixels=168M
 
 # ------------------------------------------------------------------------------
 # Maximum number of progression frames retained and included in generated animations. Default: 5000
 # .test.report.progression.max.frames=5000
 
 # ------------------------------------------------------------------------------
-# Maximum total pixel count processed for a single progression animation. Default: 2000000000
-# .test.report.progression.max.total.pixels=2000000000
+# Maximum total pixel count processed for a single progression animation (e.g. 10G, 10000M, 10000000000). Default: 100G
+# .test.report.progression.max.total.pixels=100G
 
 # ------------------------------------------------------------------------------
 # Generates frames and animations showing scenario coverage progression. Default: true
@@ -153,9 +165,18 @@
 # .test.report.progression.tree.per.node=false
 
 # ------------------------------------------------------------------------------
-# Adds deterministic musical sonification to tree progression MP4s (none, copilot, claude, gemini). Default: none
-# .test.report.progression.tree.sonification=none
+# Enables audio sonification for tree progression MP4 animations. Default: true
+# .test.report.progression.tree.sonification=true
+
+# ------------------------------------------------------------------------------
+# Comma-separated list of sonifiers to randomly select from if enabled (edm, dnb, neon, jmj, carbon). Default: edm, dnb, neon, jmj, carbon
+# .test.report.progression.tree.sonifications=edm, dnb, neon, jmj, carbon
 
 # ------------------------------------------------------------------------------
 # Generates a WebP animation of test-tree progression. Default: true
 # .test.report.progression.tree.webp=true
+
+# ------------------------------------------------------------------------------
+# Automatically updates parameter fields to match suite defaults when changing test suite. Default: true
+# .test.suite.change.updates.parameters=true
+
