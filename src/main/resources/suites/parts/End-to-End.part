@@ -1,0 +1,4 @@
+.test.exhaustive=true
+.test.exhaustive.passes=1
+.tree.exact.passes=true
+.tree.traverse.extensions=true

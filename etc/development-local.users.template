@@ -1,0 +1,11 @@
+# User Pool Template (copy to etc/development-local.users — gitignored)
+# Format: email|password|role|extra
+#
+# Password options:
+# 1. Environment variable syntax: email|${ADMIN_PASSWORD}|admin
+# 2. Ellipsis placeholder (resolves via <ROLE>_PASSWORD or PASSWORD env vars): email|...|admin
+# 3. Direct local password in non-committed etc/*.users file: email|mysecret|admin
+#
+admin@example.com|${ADMIN_PASSWORD}|admin|Administrator
+manager@example.com|${MANAGER_PASSWORD}|manager|Manager
+customer@example.com|${CUSTOMER_PASSWORD}|customer|Customer

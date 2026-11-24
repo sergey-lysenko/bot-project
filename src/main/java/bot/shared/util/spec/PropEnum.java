@@ -1,13 +1,14 @@
 package bot.shared.util.spec;
 
-import works.lysenko.util.apis.*;
+import works.lysenko.util.apis._PropEnum;
 
-import static works.lysenko.util.data.strs.Swap.*;
+import static works.lysenko.util.data.strs.Swap.s;
+import static works.lysenko.util.lang.word.F.FALSE;
 
 @SuppressWarnings({"MissingJavadoc", "OverloadedVarargsMethod", "Singleton"})
 public enum PropEnum implements _PropEnum {
 
-    _DUMMY(Boolean.class, "false");
+    _TESTS_MINIMAL_ACCEPTANCE(Boolean.class, FALSE);
 
     private final Class<?> type;
     private final String defaultValue;

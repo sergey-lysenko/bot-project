@@ -1,24 +1,29 @@
 #!/bin/bash
 
 dir="$( dirname -- "$( readlink -f -- "$0"; )"; )"
-
 start=$(date +"%s")
-errors="${dir}/target/runs/errors"
-mkdir -p "${errors}"
 
 log() {
- echo "[$(date +"%s")] ${1}"
+  echo "[$(date +"%s")] ${1}"
 }
 
-pushd "${dir}" || exit
+pushd "${dir}" > /dev/null || exit 1
 
- log "Starting Test Execution as Maven Build ..."
- mvn install exec:java 2> "${errors}/${start}.errors.log"
- code=$?
- 
-popd || exit
+  log "Starting Test Execution as Maven Build ..."
+  mvn install exec:java
+  code=$?
+
+  # Wait for detached post-processing to acquire and release lock
+  shopt -s nullglob
+  jars=(target/*-uber-jar.jar)
+  if (( ${#jars[@]} > 0 )); then
+    java -cp "${jars[0]}" works.lysenko.base.output.RunLocks 300
+    log "Post-processing complete!"
+  fi
+
+popd > /dev/null || exit 1
 
 finish=$(date +"%s")
-runtime=$(bc <<< "${finish}"-"${start}")
+runtime=$(( finish - start ))
 log "Test execution took ${runtime} seconds"
 exit ${code}

@@ -26,9 +26,16 @@
           "type": "string",
           "description": "Target scenario short name or wildcard pattern (e.g. 'signIn.WrongPassword' or 'signIn.login.partners.addNew.random.absentData.*')"
         },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Target scenario short names or wildcard patterns"
+        },
         "title": {
           "type": "string",
-          "description": "Jira ticket ID or issue title (e.g. 'NODEJS-3113')"
+          "description": "Issue tracker ticket ID or issue title"
         },
         "description": {
           "type": "string",
@@ -40,12 +47,26 @@
         },
         "pattern": {
           "type": "string",
+          "minLength": 1,
           "description": "Log or exception pattern for automated matching"
+        },
+        "decrease-to-warning": {
+          "type": "boolean",
+          "default": true,
+          "description": "When true (default), events more severe than warning (S0/S1) matching this issue are decreased to warning (S2). When false, the issue keeps its original severity."
+        },
+        "resolvedAt": {
+          "type": "string",
+          "description": "ISO timestamp when the issue was resolved"
+        },
+        "verifiedInRun": {
+          "type": "string",
+          "description": "Test run ID where resolution was verified"
         }
       },
       "required": [
-        "scenario",
-        "link"
+        "link",
+        "pattern"
       ],
       "additionalProperties": false
     }

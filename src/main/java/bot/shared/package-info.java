@@ -1,9 +1,7 @@
 /**
- * The package {@code interlink} contains various extensions of common implementations, which are relevant to
- * particular application. Goal of this package is to contain all "technical" stuff, so that {@code bot} is kept
- * focused on business logic only.
+ * The package {@code bot.shared} contains project-level extensions, shared locator constants/helpers,
+ * and lifecycle workflow glue ({@code bot.shared.util}) so that {@code bot.tree} stays focused on scenario logic.
  *
  * @author Sergii Lysenko
- * @email sergii@lysenko.works
  */
 package bot.shared;

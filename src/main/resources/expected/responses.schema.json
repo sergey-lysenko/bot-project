@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Expected Responses Configuration Schema",
+  "description": "Schema for expected browser console/network responses classified as EXPECTED rather than warnings",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "description": "Target scenario short name or wildcard pattern (e.g. '*' or 'signIn.WrongPassword')"
+          },
+          "pattern": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Regex or substring matching the expected browser console or HTTP response log entry"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Human-readable explanation for why this response is expected"
+          }
+        },
+        "required": [
+          "scenario",
+          "pattern"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "responses"
+  ],
+  "additionalProperties": false
+}

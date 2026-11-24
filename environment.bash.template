@@ -1,5 +1,10 @@
 #!/bin/bash
-# Authentication / Secrets (kept local and not committed)
+export DOMAIN=http://localhost:8080
+export PLATFORM=Chrome
+export SUITE=test
+export POOL=development-local
+
+# Authentication / Secrets (kept local in environment.bash and not committed)
 export ADMIN_PASSWORD=...
 export MANAGER_PASSWORD=...
 export CUSTOMER_PASSWORD=...
