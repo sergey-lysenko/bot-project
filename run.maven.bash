@@ -17,7 +17,7 @@ pushd "${dir}" > /dev/null || exit 1
   shopt -s nullglob
   jars=(target/*-uber-jar.jar)
   if (( ${#jars[@]} > 0 )); then
-    java -cp "${jars[0]}" works.lysenko.base.output.RunLocks 300
+    java -cp "${jars[0]}" works.lysenko.base.core.RunLocks 0
     log "Post-processing complete!"
   fi
 

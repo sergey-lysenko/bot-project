@@ -6,11 +6,11 @@
 # .test.action.retries=3
 
 # ------------------------------------------------------------------------------
-# Runs all configured leaf scenarios until each reaches the configured pass count. Default: false
+# Runs in exhaustive mode until every reachable scenario completes its target passes. Default: false
 # .test.exhaustive=false
 
 # ------------------------------------------------------------------------------
-# Target number of passes per leaf scenario in exhaustive mode. Default: 1
+# Number of required passes per scenario in exhaustive mode. Values > 1 enable exhaustive mode automatically. Default: 1
 # .test.exhaustive.passes=1
 
 # ------------------------------------------------------------------------------
@@ -97,8 +97,12 @@
 # .test.report.cpu.density=5000
 
 # ------------------------------------------------------------------------------
-# Downsamples CPU/RAM telemetry data points to match test count. Default: true
+# Aligns CPU/RAM telemetry samples per test while respecting .test.report.cpu.density. Default: true
 # .test.report.cpu.density.per.test=true
+
+# ------------------------------------------------------------------------------
+# Maximum total inline log lines embedded in the HTML report before passing test and limbo sections link externally (0 = diagnostics/lifecycle only, <0 = unlimited). Default: 200000
+# .test.report.log.max.inline.lines=200000
 
 # ------------------------------------------------------------------------------
 # Initializes the Exhaustive Completion chart scale mode to logarithmic by default. Default: false
@@ -141,6 +145,10 @@
 # .test.report.progression.scenario.gif=false
 
 # ------------------------------------------------------------------------------
+# Scenario tree level (1 = tree root) used to group and label bars in the Scenario Execution Progression chart for large suites. 0 (default) selects a level automatically; values deeper than the tree are clamped to the deepest level. Default: 0
+# .test.report.progression.scenario.label.level=0
+
+# ------------------------------------------------------------------------------
 # Generates an MP4 video of scenario coverage progression. Default: true
 # .test.report.progression.scenario.mp4=true
 
@@ -165,16 +173,20 @@
 # .test.report.progression.tree.per.node=false
 
 # ------------------------------------------------------------------------------
-# Enables audio sonification for tree progression MP4 animations. Default: true
+# Enables deterministic musical sonification in tree progression MP4s. Default: true
 # .test.report.progression.tree.sonification=true
 
 # ------------------------------------------------------------------------------
-# Comma-separated list of sonifiers to randomly select from if enabled (edm, dnb, neon, jmj, carbon). Default: edm, dnb, neon, jmj, carbon
-# .test.report.progression.tree.sonifications=edm, dnb, neon, jmj, carbon
+# Comma-separated list of sonification variants to randomly select from (roots, legends, adp, edm, dnb, neon, jmj, carbon, copilot, claude, gemini, orpheus, aurora). Default: roots, legends, adp, edm, dnb, neon, jmj, carbon
+# .test.report.progression.tree.sonifications=roots, legends, adp, edm, dnb, neon, jmj, carbon
 
 # ------------------------------------------------------------------------------
 # Generates a WebP animation of test-tree progression. Default: true
 # .test.report.progression.tree.webp=true
+
+# ------------------------------------------------------------------------------
+# Maximum number of executed tests for which the timeline bar chart view is rendered (0 = disabled, <0 = unlimited). Default: 200
+# .test.report.timeline.bars.max.tests=200
 
 # ------------------------------------------------------------------------------
 # Automatically updates parameter fields to match suite defaults when changing test suite. Default: true

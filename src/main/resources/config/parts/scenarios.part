@@ -30,7 +30,7 @@
 # .tree.ignore.failed.scenario.selection=false
 
 # ------------------------------------------------------------------------------
-# When true, leaf scenarios that have reached their target pass count are set to weight 0 and marked non-executable. Default: false
+# When true, leaf scenarios stop executing once they reach their target pass count (marked non-executable). Default: false
 # .tree.exact.passes=false
 
 # ------------------------------------------------------------------------------
@@ -46,20 +46,60 @@
 # .tree.hide.off.branches=false
 
 # ------------------------------------------------------------------------------
+# Hides passing leaf scenarios from the layout to focus purely on warnings, notices, and errors. Default: false
+# .tree.hide.passed.leaves=false
+
+# ------------------------------------------------------------------------------
+# Removes completely empty columns in the layout. Default: true
+# .tree.reduce.horizontal.gaps=true
+
+# ------------------------------------------------------------------------------
+# Removes completely empty rows in the layout. Default: true
+# .tree.reduce.vertical.gaps=true
+
+# ------------------------------------------------------------------------------
+# Dynamically reduces horizontal @VisualOffset shifts to compact local empty spaces while respecting minimal separation. Default: true
+# .tree.reduce.horizontal.offsets=true
+
+# ------------------------------------------------------------------------------
+# Dynamically reduces vertical @VisualRowOffset shifts to compact local empty spaces while respecting minimal separation. Default: true
+# .tree.reduce.vertical.offsets=true
+
+# ------------------------------------------------------------------------------
+# Minimum preserved separation (in columns/rows) so visually separated branches never collapse closer than this gap. Default: 1
+# .tree.min.offset.separation=1
+
+# ------------------------------------------------------------------------------
 # Displays debug coordinates and camera movement vector in tree progression frames. Default: false
 # .tree.progression.debug=false
+
+# ------------------------------------------------------------------------------
+# Fractional speed multiplier for tree progression movement animations (node gliding and camera pan/zoom).
+# 1 = default (alpha 0.20), < 1 = slower (e.g. 1/2), > 1 = faster (e.g. 2), >= 5 = instant snap. Default: 1
+# .tree.progression.movement.speed=1
 
 # ------------------------------------------------------------------------------
 # Enables 16:9 layout optimization and compaction for scenario execution trees. Default: true
 # .tree.progression.optimization=true
 
 # ------------------------------------------------------------------------------
-# Number of horizontal column banks to split independent scenario trees into when aspect ratio is narrow. Default: 2
-# .tree.progression.optimization.bank.columns=2
+# Controls whether level-1 scenario nodes may be actively reordered across column banks during execution as tree content changes.
+# When false (default), the initial multi-bank placement is locked while all other compacting measures remain active. Default: false
+# .tree.allow.dynamic.reordering=false
 
 # ------------------------------------------------------------------------------
-# Aspect ratio threshold (width/height) below which multi-bank tree layout is activated. Default: 0.85
-# .tree.progression.optimization.max.aspect.ratio=0.85
+# Controls whether a single final re-optimization pass is performed after test execution finishes to re-pack level-1 column banks.
+# When true (default), the final tree report and cooldown frames compact into the target aspect ratio for better zoom without interfering during the run. Default: true
+# .tree.allow.final.reordering=true
+
+# ------------------------------------------------------------------------------
+# Number of horizontal column banks to split independent scenario trees into when aspect ratio is narrow.
+# 0 = auto-select optimal bank count for target aspect ratio, 1 = disabled (single column), >= 2 = fixed bank count. Default: 0
+# .tree.progression.optimization.bank.columns=0
+
+# ------------------------------------------------------------------------------
+# Target aspect ratio (width/height) below which multi-bank tree layout is activated and toward which auto bank selection optimizes. Default: 1.78
+# .tree.progression.optimization.max.aspect.ratio=1.78
 
 # ------------------------------------------------------------------------------
 # Number of columns to split leaf children into during packing. Default: 2
@@ -121,3 +161,15 @@
 # ------------------------------------------------------------------------------
 # Displays a notice when a scenario cannot be executed. Default: true
 # .tree.scenario.not.executable.notice=true
+
+# ------------------------------------------------------------------------------
+# Demotes 'is not executable' notices to debug when a scenario is non-executable solely due to goal fulfillment (completed Mono, fulfilled Leaf under exactPasses, or a Node whose configured children are all fulfilled). Default: false
+# .tree.mute.fulfilled.not.executable.notice=false
+
+# ------------------------------------------------------------------------------
+# Demotes empty-candidate-pool continuation notices ('Unable to fit any scenario among ...' and 'Tests will go on as requested') to debug in EXHAUSTIVE, resilient, or ignore-failed-selection modes. Default: false
+# .tree.mute.empty.candidates.notice=false
+
+# ------------------------------------------------------------------------------
+# Demotes postflight downstream-weight change notices to debug when aggregating multiple instances of shared scenarios mounted under different parents. Default: false
+# .tree.mute.downstream.weight.change.notice=false
