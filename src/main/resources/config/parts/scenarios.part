@@ -30,6 +30,10 @@
 # .tree.ignore.failed.scenario.selection=false
 
 # ------------------------------------------------------------------------------
+# Targets full leaf coverage (applies .tree.completion.weight and phase-1 .tree.exact.passes). Defaults to true when .test.exhaustive=true (or .test.exhaustive.passes>1), otherwise false. Default: false
+# .tree.full.coverage=false
+
+# ------------------------------------------------------------------------------
 # When true, leaf scenarios stop executing once they reach their target pass count (marked non-executable). Default: false
 # .tree.exact.passes=false
 
